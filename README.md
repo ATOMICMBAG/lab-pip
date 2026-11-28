@@ -11,7 +11,7 @@ lab-pip is a tiny, borderless window that stays **always on top** (picture-in-pi
 - It does not steal focus from your main program when it appears.
 
 <p align="center"><img src="docs/1_minplot.png" alt="Three lab-pip windows with different sizes and pages, right-click menu open" width="600"></p>
-<p align="center"><img src="docs/2_maxplot.png" alt="Three lab-pip windows with different sizes and pages, right-click menu open" width="600"></p>
+<p align="center"><img src="docs/2_maxplot.png" alt="Three small lab-pip windows (Smith chart, spectrum, circuit diagram) on top of a full-screen network analyzer user interface" width="600"></p>
 
 _Three windows with different sizes and pages, with the right-click menu open._
 
@@ -89,7 +89,7 @@ A **profile** is a small JSON file defining: site list, menu sections, modules, 
 
 | Profile               | Purpose                                                                                                 |
 | --------------------- | ------------------------------------------------------------------------------------------------------- |
-| `allgemein` (default) | Wikipedia, DuckDuckGo, Google, local files, notepad                                                     |
+| `allgemein` (default) | Wikipedia, maazi.de, Google, local files, notepad                                                     |
 | `privat`              | like `allgemein`, but **no stored cookies, logins, history, last page or notes** (for shared computers) |
 
 **Choose a profile:** set `"profile": "privat"` in `config.json` and restart.

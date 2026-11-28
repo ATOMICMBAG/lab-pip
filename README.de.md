@@ -10,8 +10,8 @@ lab-pip ist ein winziges, randloses Fenster, das **immer im Vordergrund** liegt 
 - Keine Telemetrie. Die App greift nur auf Seiten zu, die **du** öffnest.
 - Nimmt dem Hauptprogramm nicht den Fokus, wenn sie erscheint.
 
-<p align="center"><img src="docs/1_minplot.png" alt="Three lab-pip windows with different sizes and pages, right-click menu open" width="600"></p>
-<p align="center"><img src="docs/2_maxplot.png" alt="Three lab-pip windows with different sizes and pages, right-click menu open" width="600"></p>
+<p align="center"><img src="docs/1_minplot.png" alt="Drei lab-pip-Fenster mit unterschiedlicher Größe und Seite, Rechtsklick-Menü geöffnet" width="600"></p>
+<p align="center"><img src="docs/2_maxplot.png" alt="Drei kleine lab-pip-Fenster (Smith-Diagramm, Spektrum, Schaltbild) über der Vollbild-Oberfläche eines Netzwerkanalysators" width="600"></p>
 
 _Drei Fenster mit unterschiedlicher Größe und Seite, das Rechtsklick-Menü ist geöffnet._
 
@@ -89,7 +89,7 @@ Ein **Profil** ist eine kleine JSON-Datei, die festlegt: Seitenliste, Menüabsch
 
 | Profil                 | Zweck                                                                                                                                |
 | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| `allgemein` (Standard) | Wikipedia, DuckDuckGo, Google, lokale Dateien, Notizblock                                                                            |
+| `allgemein` (Standard) | Wikipedia, maazi.de, Google, lokale Dateien, Notizblock                                                                            |
 | `privat`               | wie `allgemein`, aber **ohne gespeicherte Cookies, Anmeldungen, Verlauf, letzte Seite und Notizen** (für gemeinsam genutzte Rechner) |
 
 **Profil wählen:** in `config.json` `"profile": "privat"` setzen, App neu starten.
