@@ -1,0 +1,21 @@
+{
+  "name": { "de": "Allgemein", "en": "General" },
+  "description": {
+    "de": "Standardprofil: Wiki-Suche, Websuche, lokale Dateien (PDF, Bilder, HTML, Text) und Notizblock.",
+    "en": "Default profile: wiki lookup, web search, local files (PDF, images, HTML, text) and a notepad."
+  },
+  "privacy": false,
+  "startUrl": { "de": "https://de.wikipedia.org/", "en": "https://en.wikipedia.org/" },
+  "searchUrl": "https://duckduckgo.com/?q=",
+  "sites": [
+    { "name": { "de": "Wikipedia", "en": "Wikipedia" }, "url": "https://de.wikipedia.org/" },
+    { "name": { "de": "Wikipedia-Suche...", "en": "Wikipedia search..." }, "url": "https://de.wikipedia.org/w/index.php?search=", "ask": true },
+    { "name": "DuckDuckGo", "url": "https://duckduckgo.com/" },
+    { "name": "Google", "url": "https://www.google.com/" }
+  ],
+  "menu": ["sites", "files", "navigation", "windows", "view"],
+  "modules": ["files", "notes", "cleanView"],
+  "fileTypes": ["pdf", "html", "htm", "png", "jpg", "jpeg", "gif", "webp", "svg", "bmp", "txt", "log", "json"],
+  "desktopHosts": ["youtube.com", "youtu.be", "twitch.tv"],
+  "mobileUA": true
+}

@@ -1,0 +1,47 @@
+<!doctype html><meta charset="utf-8"><title>lab-pip</title>
+<style>
+html,body{margin:0;height:100%;background:#1b1b1f;overflow:hidden;font:12px Segoe UI}
+#bar{height:28px;line-height:28px;-webkit-app-region:drag;background:#2c2c34;color:#888;text-align:center;user-select:none;letter-spacing:2px}
+#ask{display:none;position:fixed;top:0;left:0;right:0;height:28px;z-index:9;background:#2c2c34;padding:3px;box-sizing:border-box;-webkit-app-region:no-drag}
+#ask input{width:100%;height:22px;box-sizing:border-box;background:#111;color:#eee;border:1px solid #888;padding:2px 6px}
+#tabs{position:fixed;top:28px;left:0;right:0;height:24px;display:none;background:#23232a;overflow:hidden;white-space:nowrap;-webkit-app-region:no-drag}
+.tab{display:inline-block;box-sizing:border-box;height:24px;line-height:24px;padding:0 6px;max-width:110px;min-width:34px;overflow:hidden;text-overflow:ellipsis;color:#999;border-right:1px solid #111;cursor:pointer;vertical-align:top}
+.tab.on{background:#3a3a46;color:#fff}
+.tab:hover{color:#fff}
+.x{margin-left:4px;color:#777}.x:hover{color:#f66}
+</style>
+<div id="tabs"></div>
+<div id="bar">&#8943; lab-pip &#8943;</div>
+<div id="ask"><input id="in"></div>
+<script>
+const tb = document.getElementById('tabs'), bar = document.getElementById('bar');
+api.onUi(({ placeholder, title }) => {
+  i.placeholder = placeholder;
+  bar.textContent = '⋯ ' + title + ' ⋯';
+});
+api.onTabs(({ titles, active }) => {
+  tb.style.display = titles.length > 1 ? 'block' : 'none';
+  tb.replaceChildren(...titles.map((t, n) => {
+    const d = document.createElement('div');
+    d.className = 'tab' + (n === active ? ' on' : ''); d.title = t;
+    d.append(t.slice(0, 40));
+    const x = document.createElement('span'); x.className = 'x'; x.textContent = '×';
+    x.onclick = e => { e.stopPropagation(); api.tabClose(n); };
+    d.append(x);
+    d.onclick = () => api.tabSelect(n);
+    d.onauxclick = e => { if (e.button === 1) api.tabClose(n); };
+    return d;
+  }));
+});
+let cur;
+const a = document.getElementById('ask'), i = document.getElementById('in');
+api.onAsk(s => { cur = s; i.value = ''; a.style.display = 'block'; i.focus(); });
+i.addEventListener('keydown', e => {
+  if (e.key === 'Escape') a.style.display = 'none';
+  if (e.key === 'Enter' && i.value.trim()) {
+    // Die Auswertung (Adresse, Suchbegriff, Pfad) passiert im Hauptprozess
+    api.go(i.value.trim(), cur && cur.url ? cur.url : '');
+    a.style.display = 'none';
+  }
+});
+</script>

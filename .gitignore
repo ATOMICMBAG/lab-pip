@@ -1,0 +1,23 @@
+# Abhaengigkeiten und Build-Ausgabe
+node_modules/
+dist/
+
+# Lokale Konfiguration (Vorlage: config.example.json) und Nutzerprofile
+/config.json
+/profiles/
+
+# Logs und Tempdateien
+*.log
+npm-debug.log*
+err.txt
+out.txt
+
+# Lokale Notizen
+GitHub_repo_name.md
+
+# Editor / System
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.claude/

@@ -1,0 +1,24 @@
+{
+  "name": "lab-pip",
+  "productName": "lab-pip",
+  "version": "0.1.0",
+  "description": "Borderless always-on-top browser window (picture-in-picture) for measurement software and other full-screen programs / Randloses Always-on-top-Browserfenster",
+  "main": "main.js",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win portable"
+  },
+  "devDependencies": {
+    "electron": "^33.4.11",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "io.github.atomicmbag.labpip",
+    "productName": "lab-pip",
+    "directories": { "output": "dist" },
+    "files": ["package.json", "*.js", "*.html", "profiles/**"],
+    "win": { "target": "portable", "signAndEditExecutable": false },
+    "portable": { "artifactName": "lab-pip-${version}-portable.exe" }
+  }
+}
