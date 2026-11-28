@@ -10,6 +10,11 @@ lab-pip is a tiny, borderless window that stays **always on top** (picture-in-pi
 - No telemetry. The app only contacts pages **you** open.
 - It does not steal focus from your main program when it appears.
 
+<p align="center"><img src="docs/1_minplot.png" alt="Three lab-pip windows with different sizes and pages, right-click menu open" width="600"></p>
+<p align="center"><img src="docs/2_maxplot.png" alt="Three lab-pip windows with different sizes and pages, right-click menu open" width="600"></p>
+
+_Three windows with different sizes and pages, with the right-click menu open._
+
 ---
 
 ## 1. Use the ready-made version (recommended)
@@ -24,65 +29,72 @@ lab-pip is a tiny, borderless window that stays **always on top** (picture-in-pi
 ## 2. Requirements
 
 - Windows 10 or 11
-- The target software must run in **windowed** or **borderless fullscreen** mode. Nothing can be placed above *exclusive fullscreen*; this is a Windows limitation, not an app limitation.
+- The target software must run in **windowed** or **borderless fullscreen** mode. Nothing can be placed above _exclusive fullscreen_; this is a Windows limitation, not an app limitation.
 
 ## 3. Usage
 
 ### Moving and resizing
+
 - **Move:** drag the dark bar at the top.
 - **Resize:** drag an edge or corner.
 - **Menu:** right-click anywhere in the window.
 
 ### The menu
 
-| Section | What it does |
-|---|---|
-| **SITES** | The site list of your profile (e.g. Wikipedia). Entries ending in "..." ask for a search term. |
-| **FILES** | *Open file...* shows a PDF, image, HTML or text file. |
-| **NAVIGATION** | Enter address/search, new tab, notepad, close tab, back, reload. |
-| **WINDOW** | Open or close additional windows. |
-| **VIEW** | Opacity, zoom, size, corner, click-through, settings. |
+| Section        | What it does                                                                                   |
+| -------------- | ---------------------------------------------------------------------------------------------- |
+| **SITES**      | The site list of your profile (e.g. Wikipedia). Entries ending in "..." ask for a search term. |
+| **FILES**      | _Open file..._ shows a PDF, image, HTML or text file.                                          |
+| **NAVIGATION** | Enter address/search, new tab, notepad, close tab, back, reload.                               |
+| **WINDOW**     | Open or close additional windows.                                                              |
+| **VIEW**       | Opacity, zoom, size, corner, click-through, settings.                                          |
 
 ### Local files
+
 - Menu → **Open file...** or **drag and drop** a file into the window.
 - PDFs are shown with the built-in Chromium PDF viewer (scrolling, zoom, search).
 - Allowed file types come from the profile (default: `pdf, html, htm, png, jpg, jpeg, gif, webp, svg, bmp, txt, log, json`). Anything else is rejected with a message.
 - There is **no write access**, and downloads are blocked.
 
 ### Entering an address or search
-Menu → *Enter address / search...* → type → **Enter** (**Esc** cancels).
+
+Menu → _Enter address / search..._ → type → **Enter** (**Esc** cancels).
 A phrase like `measurement uncertainty` is searched, something like `wikipedia.org` is opened directly, and a path like `C:\Docs\manual.pdf` is shown as a file.
 
 ### Tabs (up to 10 per window)
+
 The tab row only appears from the second tab on. Close with the **×**, a middle click, or the menu.
 
 ### Notepad
-Menu → *Notepad* opens a tab with a text field. It saves automatically (each window has its own). In private mode it is **not** saved.
+
+Menu → _Notepad_ opens a tab with a text field. It saves automatically (each window has its own). In private mode it is **not** saved.
 
 ### Appearance
+
 - **Opacity** and **zoom** per window.
 - **Click-through:** mouse clicks pass through the window to the program below. Switch back with the hotkey (default **Ctrl+Alt+K**).
 - **Mobile view:** shows pages narrow and compact (YouTube/Twitch automatically use the desktop view).
 - **Reading mode:** hides ads and cookie banners (a simple filter, not an ad blocker).
 
 ### Hotkeys (global, changeable in `config.json`)
-| Hotkey | Effect |
-|---|---|
-| **Ctrl+Alt+L** | show / hide all windows |
+
+| Hotkey         | Effect                               |
+| -------------- | ------------------------------------ |
+| **Ctrl+Alt+L** | show / hide all windows              |
 | **Ctrl+Alt+K** | toggle click-through for all windows |
 
 ## 4. Profiles
 
 A **profile** is a small JSON file defining: site list, menu sections, modules, allowed file types and whether private mode applies. The core of the app stays the same. Built in:
 
-| Profile | Purpose |
-|---|---|
-| `allgemein` (default) | Wikipedia, DuckDuckGo, Google, local files, notepad |
-| `privat` | like `allgemein`, but **no stored cookies, logins, history, last page or notes** (for shared computers) |
+| Profile               | Purpose                                                                                                 |
+| --------------------- | ------------------------------------------------------------------------------------------------------- |
+| `allgemein` (default) | Wikipedia, DuckDuckGo, Google, local files, notepad                                                     |
+| `privat`              | like `allgemein`, but **no stored cookies, logins, history, last page or notes** (for shared computers) |
 
 **Choose a profile:** set `"profile": "privat"` in `config.json` and restart.
 
-**Your own profile:** Menu → *VIEW → Settings → Open profiles folder*, create `myprofile.json` there (template: `app/profiles/allgemein.json`), then set `"profile": "myprofile"` in `config.json`.
+**Your own profile:** Menu → _VIEW → Settings → Open profiles folder_, create `myprofile.json` there (template: `app/profiles/allgemein.json`), then set `"profile": "myprofile"` in `config.json`.
 
 ```json
 {
@@ -92,7 +104,11 @@ A **profile** is a small JSON file defining: site list, menu sections, modules, 
   "searchUrl": "https://duckduckgo.com/?q=",
   "sites": [
     { "name": "Lab wiki", "url": "https://wiki.example.org/" },
-    { "name": "Wiki search...", "url": "https://wiki.example.org/index.php?search=", "ask": true }
+    {
+      "name": "Wiki search...",
+      "url": "https://wiki.example.org/index.php?search=",
+      "ask": true
+    }
   ],
   "menu": ["sites", "files", "navigation", "windows", "view"],
   "modules": ["files", "notes", "cleanView"],
@@ -114,7 +130,7 @@ It lives next to the app (or next to the `.exe`) and overrides the profile on ev
   "profile": "allgemein",
   "language": "auto",
   "privacy": false,
-  "sites": [ { "name": "My wiki", "url": "https://wiki.example.org/" } ],
+  "sites": [{ "name": "My wiki", "url": "https://wiki.example.org/" }],
   "searchUrl": "https://duckduckgo.com/?q=",
   "startUrl": "https://wiki.example.org/",
   "desktopHosts": ["youtube.com"],
@@ -126,7 +142,7 @@ It lives next to the app (or next to the `.exe`) and overrides the profile on ev
 
 - `language`: `auto` (system language), `de` or `en`.
 - Careful: commas and quotes must be correct, otherwise the file is ignored.
-- Apply: restart the app or Menu → *Settings → Reload configuration*. Changing `profile`/`privacy` takes full effect only after a restart.
+- Apply: restart the app or Menu → _Settings → Reload configuration_. Changing `profile`/`privacy` takes full effect only after a restart.
 - Window positions, zoom etc. are remembered by the app in `%APPDATA%\lab-pip\config.json`. You never need to touch that file.
 
 ## 6. Build it yourself (developers)
@@ -155,14 +171,14 @@ node node_modules\electron\install.js
 
 ## 8. Troubleshooting
 
-| Problem | Solution |
-|---|---|
-| Window is not visible above the program | Set the program to *windowed* or *borderless fullscreen*, not exclusive fullscreen. |
-| Window is gone | Press the show/hide hotkey (default **Ctrl+Alt+L**). |
-| Clicks no longer reach the app | Click-through is on: press **Ctrl+Alt+K**. |
-| Video shows only a still image | Set `"hardwareAcceleration": false` in `config.json` and restart, or set opacity to 100 %. |
-| A new setting has no effect | Check `config.json` for typos, then *Reload configuration*. |
-| A hotkey does not work | Another program already uses it: choose a different one in `config.json`. |
+| Problem                                 | Solution                                                                                   |
+| --------------------------------------- | ------------------------------------------------------------------------------------------ |
+| Window is not visible above the program | Set the program to _windowed_ or _borderless fullscreen_, not exclusive fullscreen.        |
+| Window is gone                          | Press the show/hide hotkey (default **Ctrl+Alt+L**).                                       |
+| Clicks no longer reach the app          | Click-through is on: press **Ctrl+Alt+K**.                                                 |
+| Video shows only a still image          | Set `"hardwareAcceleration": false` in `config.json` and restart, or set opacity to 100 %. |
+| A new setting has no effect             | Check `config.json` for typos, then _Reload configuration_.                                |
+| A hotkey does not work                  | Another program already uses it: choose a different one in `config.json`.                  |
 
 ## 9. License
 

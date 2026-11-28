@@ -10,6 +10,11 @@ lab-pip ist ein winziges, randloses Fenster, das **immer im Vordergrund** liegt 
 - Keine Telemetrie. Die App greift nur auf Seiten zu, die **du** öffnest.
 - Nimmt dem Hauptprogramm nicht den Fokus, wenn sie erscheint.
 
+<p align="center"><img src="docs/1_minplot.png" alt="Three lab-pip windows with different sizes and pages, right-click menu open" width="600"></p>
+<p align="center"><img src="docs/2_maxplot.png" alt="Three lab-pip windows with different sizes and pages, right-click menu open" width="600"></p>
+
+_Drei Fenster mit unterschiedlicher Größe und Seite, das Rechtsklick-Menü ist geöffnet._
+
 ---
 
 ## 1. Fertige Version benutzen (empfohlen)
@@ -24,65 +29,72 @@ lab-pip ist ein winziges, randloses Fenster, das **immer im Vordergrund** liegt 
 ## 2. Voraussetzungen
 
 - Windows 10 oder 11
-- Die Zielsoftware muss im **Fenstermodus** oder **Vollbild-Fenster (Borderless)** laufen. Über *exklusivem Vollbild* kann technisch kein anderes Fenster liegen. Das ist eine Einschränkung von Windows, nicht der App.
+- Die Zielsoftware muss im **Fenstermodus** oder **Vollbild-Fenster (Borderless)** laufen. Über _exklusivem Vollbild_ kann technisch kein anderes Fenster liegen. Das ist eine Einschränkung von Windows, nicht der App.
 
 ## 3. Bedienung
 
 ### Fenster bewegen und ändern
+
 - **Verschieben:** an der dunklen Leiste oben ziehen.
 - **Größe ändern:** an einem Rand oder einer Ecke ziehen.
 - **Menü:** Rechtsklick irgendwo im Fenster.
 
 ### Das Menü
 
-| Bereich | Was es macht |
-|---|---|
-| **SEITEN** | Die Seitenliste deines Profils (z. B. Wikipedia). Einträge mit „…“ fragen nach einem Suchbegriff. |
-| **DATEIEN** | *Datei öffnen…* zeigt eine PDF-, Bild-, HTML- oder Textdatei an. |
-| **NAVIGATION** | Adresse oder Suche eingeben, neuer Tab, Notizblock, Tab schließen, Zurück, Neu laden. |
-| **FENSTER** | Weitere Fenster öffnen oder schließen. |
-| **ANSICHT** | Transparenz, Zoom, Größe, Ecke, Durchklicken, Einstellungen. |
+| Bereich        | Was es macht                                                                                      |
+| -------------- | ------------------------------------------------------------------------------------------------- |
+| **SEITEN**     | Die Seitenliste deines Profils (z. B. Wikipedia). Einträge mit „…“ fragen nach einem Suchbegriff. |
+| **DATEIEN**    | _Datei öffnen…_ zeigt eine PDF-, Bild-, HTML- oder Textdatei an.                                  |
+| **NAVIGATION** | Adresse oder Suche eingeben, neuer Tab, Notizblock, Tab schließen, Zurück, Neu laden.             |
+| **FENSTER**    | Weitere Fenster öffnen oder schließen.                                                            |
+| **ANSICHT**    | Transparenz, Zoom, Größe, Ecke, Durchklicken, Einstellungen.                                      |
 
 ### Lokale Dateien
+
 - Menü → **Datei öffnen…** oder eine Datei **per Drag-and-drop** ins Fenster ziehen.
 - PDFs werden mit dem eingebauten Chromium-PDF-Betrachter angezeigt (Blättern, Zoom, Suche).
 - Erlaubt sind die Dateitypen aus dem Profil (Standard: `pdf, html, htm, png, jpg, jpeg, gif, webp, svg, bmp, txt, log, json`). Alles andere wird mit einer Meldung abgelehnt.
 - Es gibt **keine Schreibzugriffe**, und Downloads sind gesperrt.
 
 ### Adresse oder Suche eingeben
-Menü → *Adresse / Suche eingeben…* → tippen → **Enter** (**Esc** bricht ab).
+
+Menü → _Adresse / Suche eingeben…_ → tippen → **Enter** (**Esc** bricht ab).
 Ein Wort wie `Messunsicherheit` wird gesucht, etwas wie `wikipedia.org` direkt geöffnet, ein Pfad wie `C:\Doku\anleitung.pdf` als Datei angezeigt.
 
 ### Tabs (bis zu 10 pro Fenster)
+
 Die Tabzeile erscheint erst ab dem zweiten Tab. Schließen: auf das **×** klicken, per Mittelklick oder über das Menü.
 
 ### Notizblock
-Menü → *Notizblock* öffnet einen Tab mit Textfeld. Er speichert automatisch (jedes Fenster hat seinen eigenen Block). Im Privat-Modus wird er **nicht** gespeichert.
+
+Menü → _Notizblock_ öffnet einen Tab mit Textfeld. Er speichert automatisch (jedes Fenster hat seinen eigenen Block). Im Privat-Modus wird er **nicht** gespeichert.
 
 ### Darstellung
+
 - **Transparenz** und **Zoom** pro Fenster.
 - **Durchklicken:** Mausklicks gehen durch das Fenster ins Programm darunter. Zurückschalten mit dem Kürzel (Standard **Strg+Alt+K**).
 - **Mobile Ansicht:** zeigt Seiten schmal und übersichtlich (für YouTube/Twitch wird automatisch die Desktop-Ansicht genutzt).
 - **Lesemodus:** blendet Werbung und Cookie-Banner aus (einfacher Filter, kein Werbeblocker).
 
 ### Tastenkürzel (global, in `config.json` änderbar)
-| Kürzel | Wirkung |
-|---|---|
-| **Strg+Alt+L** | alle Fenster aus- und einblenden |
+
+| Kürzel         | Wirkung                                  |
+| -------------- | ---------------------------------------- |
+| **Strg+Alt+L** | alle Fenster aus- und einblenden         |
 | **Strg+Alt+K** | Durchklicken für alle Fenster umschalten |
 
 ## 4. Profile
 
 Ein **Profil** ist eine kleine JSON-Datei, die festlegt: Seitenliste, Menüabschnitte, Module, erlaubte Dateitypen und ob der Privat-Modus gilt. Der Kern der App bleibt gleich. Eingebaut sind:
 
-| Profil | Zweck |
-|---|---|
-| `allgemein` (Standard) | Wikipedia, DuckDuckGo, Google, lokale Dateien, Notizblock |
-| `privat` | wie `allgemein`, aber **ohne gespeicherte Cookies, Anmeldungen, Verlauf, letzte Seite und Notizen** (für gemeinsam genutzte Rechner) |
+| Profil                 | Zweck                                                                                                                                |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `allgemein` (Standard) | Wikipedia, DuckDuckGo, Google, lokale Dateien, Notizblock                                                                            |
+| `privat`               | wie `allgemein`, aber **ohne gespeicherte Cookies, Anmeldungen, Verlauf, letzte Seite und Notizen** (für gemeinsam genutzte Rechner) |
 
 **Profil wählen:** in `config.json` `"profile": "privat"` setzen, App neu starten.
 
-**Eigenes Profil:** Menü → *ANSICHT → Einstellungen → Profile-Ordner öffnen*, dort `meinprofil.json` anlegen (Vorlage: `app/profiles/allgemein.json`), dann `"profile": "meinprofil"` in `config.json` eintragen.
+**Eigenes Profil:** Menü → _ANSICHT → Einstellungen → Profile-Ordner öffnen_, dort `meinprofil.json` anlegen (Vorlage: `app/profiles/allgemein.json`), dann `"profile": "meinprofil"` in `config.json` eintragen.
 
 ```json
 {
@@ -92,7 +104,11 @@ Ein **Profil** ist eine kleine JSON-Datei, die festlegt: Seitenliste, Menüabsch
   "searchUrl": "https://duckduckgo.com/?q=",
   "sites": [
     { "name": "Labor-Wiki", "url": "https://wiki.example.org/" },
-    { "name": "Wiki-Suche...", "url": "https://wiki.example.org/index.php?search=", "ask": true }
+    {
+      "name": "Wiki-Suche...",
+      "url": "https://wiki.example.org/index.php?search=",
+      "ask": true
+    }
   ],
   "menu": ["sites", "files", "navigation", "windows", "view"],
   "modules": ["files", "notes", "cleanView"],
@@ -114,7 +130,7 @@ Liegt neben der App (bzw. neben der `.exe`). Sie überschreibt bei jedem Start d
   "profile": "allgemein",
   "language": "auto",
   "privacy": false,
-  "sites": [ { "name": "Mein Wiki", "url": "https://wiki.example.org/" } ],
+  "sites": [{ "name": "Mein Wiki", "url": "https://wiki.example.org/" }],
   "searchUrl": "https://duckduckgo.com/?q=",
   "startUrl": "https://wiki.example.org/",
   "desktopHosts": ["youtube.com"],
@@ -126,7 +142,7 @@ Liegt neben der App (bzw. neben der `.exe`). Sie überschreibt bei jedem Start d
 
 - `language`: `auto` (Systemsprache), `de` oder `en`.
 - Aufpassen: Kommas und Anführungszeichen müssen stimmen, sonst wird die Datei ignoriert.
-- Übernehmen: App neu starten oder Menü → *Einstellungen → Konfiguration neu laden*. Ein Wechsel von `profile`/`privacy` wirkt voll erst nach einem Neustart.
+- Übernehmen: App neu starten oder Menü → _Einstellungen → Konfiguration neu laden_. Ein Wechsel von `profile`/`privacy` wirkt voll erst nach einem Neustart.
 - Fensterpositionen, Zoom usw. merkt sich die App selbst in `%APPDATA%\lab-pip\config.json`. Diese Datei musst du nie anfassen.
 
 ## 6. Selbst bauen (Entwickler)
@@ -155,14 +171,14 @@ node node_modules\electron\install.js
 
 ## 8. Problemlösung
 
-| Problem | Lösung |
-|---|---|
-| Fenster ist nicht über dem Programm zu sehen | Programm auf *Fenster* oder *Vollbild-Fenster* stellen, nicht exklusives Vollbild. |
-| Fenster ist weg | Kürzel zum Einblenden drücken (Standard **Strg+Alt+L**). |
-| Klicks gehen nicht mehr an die App | Durchklicken ist an: **Strg+Alt+K** drücken. |
-| Video zeigt nur ein Standbild | In `config.json` `"hardwareAcceleration": false` setzen und neu starten, oder Transparenz auf 100 % stellen. |
-| Neue Einstellung wirkt nicht | `config.json` auf Tippfehler prüfen, dann *Konfiguration neu laden*. |
-| Kürzel funktioniert nicht | Ein anderes Programm belegt es schon: in `config.json` ein anderes wählen. |
+| Problem                                      | Lösung                                                                                                       |
+| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| Fenster ist nicht über dem Programm zu sehen | Programm auf _Fenster_ oder _Vollbild-Fenster_ stellen, nicht exklusives Vollbild.                           |
+| Fenster ist weg                              | Kürzel zum Einblenden drücken (Standard **Strg+Alt+L**).                                                     |
+| Klicks gehen nicht mehr an die App           | Durchklicken ist an: **Strg+Alt+K** drücken.                                                                 |
+| Video zeigt nur ein Standbild                | In `config.json` `"hardwareAcceleration": false` setzen und neu starten, oder Transparenz auf 100 % stellen. |
+| Neue Einstellung wirkt nicht                 | `config.json` auf Tippfehler prüfen, dann _Konfiguration neu laden_.                                         |
+| Kürzel funktioniert nicht                    | Ein anderes Programm belegt es schon: in `config.json` ein anderes wählen.                                   |
 
 ## 9. Lizenz
 
