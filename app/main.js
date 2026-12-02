@@ -1,7 +1,7 @@
 const { app, BrowserWindow, WebContentsView, Menu, globalShortcut, ipcMain, screen, shell, dialog, session } = require('electron');
 const fs = require('fs'), path = require('path');
 const { pathToFileURL, fileURLToPath } = require('url');
-const { loadProfile, listProfiles, cleanSites, strList } = require('./profiles');
+const { loadProfile, listProfiles, cleanSites, cleanSizes, strList } = require('./profiles');
 const { setLanguage, t, loc } = require('./i18n');
 
 // ---- Pfade ----
@@ -16,7 +16,7 @@ const HUB_FILE = path.join(HUB_DIR, 'config.json');
 const PROFILE_DIRS = [path.join(HUB_DIR, 'profiles'), path.join(__dirname, 'profiles')];   // Nutzerprofile zuerst
 
 // Schluessel, die der Nutzer in config.json setzen kann (alles andere ignoriert die App dort)
-const HUB_KEYS = ['profile', 'language', 'privacy', 'sites', 'searchUrl', 'startUrl', 'desktopHosts', 'hotkeyToggle', 'hotkeyClickThrough', 'hardwareAcceleration'];
+const HUB_KEYS = ['profile', 'language', 'privacy', 'sites', 'sizes', 'searchUrl', 'startUrl', 'desktopHosts', 'hotkeyToggle', 'hotkeyClickThrough', 'hardwareAcceleration'];
 // Schluessel, die die App selbst in der Arbeitsdatei merkt
 const STATE_KEYS = ['windows', 'mobileUA', 'cleanView', 'alwaysOnTop', 'newTabMode'];
 const DEFAULTS = {
@@ -36,6 +36,7 @@ function loadCfg() {
   c.language = typeof hub.language === 'string' ? hub.language : DEFAULTS.language;
   c.privacy = 'privacy' in hub ? !!hub.privacy : prof.privacy;
   c.sites = Array.isArray(hub.sites) ? cleanSites(hub.sites) : prof.sites;
+  c.sizes = cleanSizes(hub.sizes) || prof.sizes;
   c.searchUrl = typeof hub.searchUrl === 'string' && /^https?:\/\//i.test(hub.searchUrl) ? hub.searchUrl : (prof.searchUrl || 'https://duckduckgo.com/?q=');
   c.startUrl = hub.startUrl || prof.startUrl;
   c.desktopHosts = Array.isArray(hub.desktopHosts) ? strList(hub.desktopHosts, /^[a-z0-9.-]+$/i) : prof.desktopHosts;
@@ -152,7 +153,7 @@ function makeWindow(st) {
   });
   const ask = s => { win.webContents.focus(); win.webContents.send('ask', s); };
   const tabBarH = () => (tabs.length > 1 ? TABBAR : 0);   // Tableiste nur ab 2 Tabs
-  const sendUi = () => win.webContents.send('ui', { placeholder: t('askPlaceholder'), title: 'lab-pip' + (isPrivate() ? '  ·  ' + t('private') : ''), priv: isPrivate() });
+  const sendUi = () => win.webContents.send('ui', { placeholder: t('askPlaceholder'), minimize: t('minimize'), title: 'lab-pip' + (isPrivate() ? '  ·  ' + t('private') : ''), priv: isPrivate() });
 
   function layout() {
     const [w, h] = win.getContentSize(), top = BAR + tabBarH();
@@ -244,27 +245,38 @@ function makeWindow(st) {
     win.setPosition(n % 2 ? wa.x + wa.width - b.width : wa.x, n < 2 ? wa.y : wa.y + wa.height - b.height);
   }
 
+  // Feste Groessenstufen in einem Schritt setzen (kein Springen durch Zwischenschritte); Fenster bleibt im Bildschirm
+  const SIZE_NAMES = ['XS', 'S', 'M', 'L', 'XL', 'XXL', '7', '8'];
+  function setSize(w, h) {
+    const b = win.getBounds(), wa = screen.getDisplayMatching(b).workArea;
+    w = Math.min(w, wa.width); h = Math.min(h, wa.height);
+    win.setBounds({ x: Math.min(Math.max(b.x, wa.x), wa.x + wa.width - w), y: Math.min(Math.max(b.y, wa.y), wa.y + wa.height - h), width: w, height: h });
+    st.bounds = win.getBounds(); save();
+  }
+
   // ---- Menue: Abschnitte kommen aus dem Profil (cfg.menu), Inhalte aus Seitenliste und Modulen ----
   function buildMenu() {
     const wc = view.webContents, hdr = label => ({ label, enabled: false }), sep = { type: 'separator' };
     const sections = {
-      sites: () => [hdr(t('sites')), ...cfg.sites.map(s => ({ label: '    ' + loc(s.name), click: () => (s.ask ? ask({ name: loc(s.name), url: s.url }) : open(s.url)) })), sep],
-      files: () => (hasModule('files') ? [hdr(t('files')), { label: '    ' + t('openFile'), click: pickFile }, hdr('    ' + t('dropHint')), sep] : []),
-      navigation: () => [
-        hdr(t('navigation')),
+      // WERKZEUGE: das Haeufigste oben, Tabs und Fenster im Untermenue
+      tools: () => [
+        hdr(t('tools')),
         { label: '    ' + t('address'), click: () => ask({ name: 'Adresse', url: '' }) },
-        { label: '    ' + t('newTab', tabs.length, MAXTABS), enabled: tabs.length < MAXTABS, click: () => { createTab(startUrl()); ask({ name: 'Adresse', url: '' }); } },
         ...(hasModule('notes') ? [{ label: '    ' + t('notes'), click: openNotes }] : []),
-        { label: '    ' + t('closeTab'), enabled: tabs.length > 1, click: () => closeTab(tabs.findIndex(x => x.view === view)) },
-        { label: '    ' + t('openInNewTab'), type: 'checkbox', checked: !!cfg.newTabMode, click: m => { cfg.newTabMode = m.checked; save(); } },
         { label: '    ' + t('back'), enabled: wc.navigationHistory.canGoBack(), click: () => wc.navigationHistory.goBack() },
         { label: '    ' + t('reload'), click: () => wc.reload() },
+        { label: '    ' + t('tabsAndWindows'), submenu: [
+          { label: t('newTab', tabs.length, MAXTABS), enabled: tabs.length < MAXTABS, click: () => { createTab(startUrl()); ask({ name: 'Adresse', url: '' }); } },
+          { label: t('closeTab'), enabled: tabs.length > 1, click: () => closeTab(tabs.findIndex(x => x.view === view)) },
+          { label: t('openInNewTab'), type: 'checkbox', checked: !!cfg.newTabMode, click: m => { cfg.newTabMode = m.checked; save(); } },
+          { type: 'separator' },
+          { label: t('newWindow', all.length, MAXWINDOWS), enabled: all.length < MAXWINDOWS, click: () => newWindow(st) },
+          { label: t('closeWindow'), enabled: all.length > 1, click: () => win.close() }
+        ] },
         sep],
-      windows: () => [
-        hdr(t('windowSection')),
-        { label: '    ' + t('newWindow', all.length, MAXWINDOWS), enabled: all.length < MAXWINDOWS, click: () => newWindow(st) },
-        { label: '    ' + t('closeWindow'), enabled: all.length > 1, click: () => win.close() },
-        sep],
+      files: () => (hasModule('files') ? [hdr(t('files')), { label: '    ' + t('openFile'), click: pickFile }, hdr('    ' + t('dropHint')), sep] : []),
+      // Seitenliste als Untermenue: waechst mit der Zahl der Links, ohne das Menue zu verlaengern
+      sites: () => (cfg.sites.length ? [{ label: t('sites'), submenu: cfg.sites.map(s => ({ label: loc(s.name), click: () => (s.ask ? ask({ name: loc(s.name), url: s.url }) : open(s.url)) })) }, sep] : []),
       view: () => [
         hdr(t('view')),
         { label: '    ' + t('appearance'), submenu: [
@@ -274,7 +286,10 @@ function makeWindow(st) {
           { label: t('clickThrough', cfg.hotkeyClickThrough), type: 'checkbox', checked: !!st.clickThrough, click: m => { st.clickThrough = m.checked; applyView(); save(); } },
           { label: t('opacity'), submenu: [1, 0.9, 0.8, 0.65, 0.5, 0.35].map(o => ({ label: Math.round(o * 100) + ' %', type: 'radio', checked: st.opacity === o, click: () => { st.opacity = o; applyView(); save(); } })) },
           { label: t('zoom'), submenu: [0.6, 0.75, 0.9, 1, 1.25, 1.5].map(z => ({ label: Math.round(z * 100) + ' %', type: 'radio', checked: st.zoom === z, click: () => { st.zoom = z; applyView(); save(); } })) },
-          { label: t('windowSize'), submenu: [[360, 240], [480, 320], [640, 400], [800, 500]].map(([w, h]) => ({ label: `${w}x${h}`, click: () => { win.setSize(w, h); st.bounds = win.getBounds(); save(); } })) },
+          { label: t('windowSize'), submenu: cfg.sizes.map(([w, h], n) => {
+            const cur = win.getBounds();
+            return { label: `${SIZE_NAMES[n]}  (${w} x ${h})`, type: 'radio', checked: cur.width === w && cur.height === h, click: () => setSize(w, h) };
+          }) },
           { label: t('corner'), submenu: t('corners').map((l, n) => ({ label: l, click: () => { corner(n); st.bounds = win.getBounds(); save(); } })) }
         ] },
         { label: '    ' + t('settings'), submenu: [
@@ -337,7 +352,8 @@ function registerHotkeys() {
   const reg = (acc, fn) => { try { globalShortcut.register(acc, fn); } catch {} };
   reg(cfg.hotkeyToggle, () => {
     const anyVisible = all.some(w => w.win.isVisible());
-    all.forEach(w => (anyVisible ? w.win.hide() : w.win.showInactive()));
+    // Minimierte Fenster muessen wiederhergestellt werden (das kann das Fenster aktivieren; Absicht des Nutzers per Hotkey)
+    all.forEach(w => { if (anyVisible) w.win.hide(); else { if (w.win.isMinimized()) w.win.restore(); w.win.showInactive(); } });
   });
   reg(cfg.hotkeyClickThrough, () => {
     const v = !all.every(w => w.st.clickThrough);
@@ -390,6 +406,7 @@ if (!app.requestSingleInstanceLock()) {
       return { text: w ? (w.st.notes || '') : '', placeholder: t(isPrivate() ? 'notesPlaceholderPrivate' : 'notesPlaceholder') };
     });
     ipcMain.on('notes-set', (e, txt) => { const w = owner(e); if (w) { w.st.notes = String(txt).slice(0, 20000); save(); } });
+    ipcMain.on('win-minimize', e => { const w = byWC(e); if (w) w.win.minimize(); });
     ipcMain.on('tab-select', (e, i) => { const w = byWC(e); if (w) w.selectTab(i); });
     ipcMain.on('tab-close', (e, i) => { const w = byWC(e); if (w) w.closeTab(i); });
 

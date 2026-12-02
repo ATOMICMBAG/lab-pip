@@ -23,7 +23,7 @@
     { "name": "maazi.de", "url": "https://maazi.de/" },
     { "name": "Google", "url": "https://www.google.com/" }
   ],
-  "menu": ["sites", "files", "navigation", "windows", "view"],
+  "menu": ["tools", "files", "sites", "view"],
   "modules": ["files", "notes", "cleanView"],
   "fileTypes": [
     "pdf",
@@ -41,5 +41,6 @@
     "json"
   ],
   "desktopHosts": ["youtube.com", "youtu.be", "twitch.tv"],
-  "mobileUA": true
+  "mobileUA": true,
+  "sizes": [[260, 190], [360, 250], [480, 320], [640, 420], [820, 540]]
 }

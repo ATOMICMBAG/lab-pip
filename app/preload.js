@@ -4,6 +4,7 @@ contextBridge.exposeInMainWorld('api', {
   onAsk: cb => ipcRenderer.on('ask', (_e, s) => cb(s)),
   onTabs: cb => ipcRenderer.on('tabs', (_e, t) => cb(t)),
   onUi: cb => ipcRenderer.on('ui', (_e, u) => cb(u)),
+  minimize: () => ipcRenderer.send('win-minimize'),
   tabSelect: i => ipcRenderer.send('tab-select', i),
   tabClose: i => ipcRenderer.send('tab-close', i)
 });

@@ -25,7 +25,7 @@
     },
     { "name": "maazi.de", "url": "https://maazi.de/" }
   ],
-  "menu": ["sites", "files", "navigation", "windows", "view"],
+  "menu": ["tools", "files", "sites", "view"],
   "modules": ["files", "notes", "cleanView"],
   "fileTypes": [
     "pdf",

@@ -36,18 +36,18 @@ _Three windows with different sizes and pages, with the right-click menu open._
 ### Moving and resizing
 
 - **Move:** drag the dark bar at the top.
-- **Resize:** drag an edge or corner.
+- **Resize:** drag an edge or corner, or pick a fixed size (XS to XL) under _VIEW → Appearance → Window size_. Fixed sizes switch in one step and keep the window on screen.
+- **Minimize:** the **–** button at the right end of the bar. Bring the window back with the taskbar or the show/hide hotkey.
 - **Menu:** right-click anywhere in the window.
 
 ### The menu
 
-| Section        | What it does                                                                                   |
-| -------------- | ---------------------------------------------------------------------------------------------- |
-| **SITES**      | The site list of your profile (e.g. Wikipedia). Entries ending in "..." ask for a search term. |
-| **FILES**      | _Open file..._ shows a PDF, image, HTML or text file.                                          |
-| **NAVIGATION** | Enter address/search, new tab, notepad, close tab, back, reload.                               |
-| **WINDOW**     | Open or close additional windows.                                                              |
-| **VIEW**       | Opacity, zoom, size, corner, click-through, settings.                                          |
+| Section       | What it does                                                                                                        |
+| ------------- | ------------------------------------------------------------------------------------------------------------------- |
+| **TOOLS**     | Enter address/search, notepad, back, reload, and the submenu _Tabs and windows_ (new/close tab, new/close window). |
+| **FILES**     | _Open file..._ shows a PDF, image, HTML or text file.                                                               |
+| **Sites**     | Submenu with the site list of your profile (e.g. Wikipedia). Entries ending in "..." ask for a search term.         |
+| **VIEW**      | Appearance (opacity, zoom, size, corner, click-through, ...) and settings.                                          |
 
 ### Local files
 
@@ -110,13 +110,14 @@ A **profile** is a small JSON file defining: site list, menu sections, modules, 
       "ask": true
     }
   ],
-  "menu": ["sites", "files", "navigation", "windows", "view"],
+  "menu": ["tools", "files", "sites", "view"],
   "modules": ["files", "notes", "cleanView"],
-  "fileTypes": ["pdf", "png", "jpg", "txt"]
+  "fileTypes": ["pdf", "png", "jpg", "txt"],
+  "sizes": [[260, 190], [360, 250], [480, 320], [640, 420], [820, 540], [1100, 700]]
 }
 ```
 
-- `menu`: order of the menu sections. `modules`: `files` (open file / drag and drop), `notes` (notepad), `cleanView` (reading mode). Whatever is missing is switched off.
+- `menu`: order of the menu sections (`tools`, `files`, `sites`, `view`). `sizes`: fixed window sizes as `[width, height]`, labelled XS, S, M, ... in this order (up to 8, width ≥ 200, height ≥ 120); handy for large measurement screens. Old profiles with `navigation`/`windows` still work (both map to `tools`). `modules`: `files` (open file / drag and drop), `notes` (notepad), `cleanView` (reading mode). Whatever is missing is switched off.
 - `"privacy": true` turns on private mode.
 - Texts can be plain (`"Name"`) or bilingual (`{ "de": "...", "en": "..." }`).
 - Invalid entries are ignored; a broken profile falls back to `allgemein`.
@@ -131,6 +132,7 @@ It lives next to the app (or next to the `.exe`) and overrides the profile on ev
   "language": "auto",
   "privacy": false,
   "sites": [{ "name": "My wiki", "url": "https://wiki.example.org/" }],
+  "sizes": [[300, 200], [500, 340], [800, 520]],
   "searchUrl": "https://duckduckgo.com/?q=",
   "startUrl": "https://wiki.example.org/",
   "desktopHosts": ["youtube.com"],

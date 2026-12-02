@@ -36,18 +36,18 @@ _Drei Fenster mit unterschiedlicher Größe und Seite, das Rechtsklick-Menü ist
 ### Fenster bewegen und ändern
 
 - **Verschieben:** an der dunklen Leiste oben ziehen.
-- **Größe ändern:** an einem Rand oder einer Ecke ziehen.
+- **Größe ändern:** an einem Rand oder einer Ecke ziehen, oder eine feste Größe (XS bis XL) unter _ANSICHT → Darstellung → Fenstergröße_ wählen. Feste Größen wirken in einem Schritt und halten das Fenster im Bildschirm.
+- **Minimieren:** der Knopf **–** am rechten Ende der Leiste. Zurückholen über die Taskleiste oder das Ein-/Ausblenden-Kürzel.
 - **Menü:** Rechtsklick irgendwo im Fenster.
 
 ### Das Menü
 
-| Bereich        | Was es macht                                                                                      |
-| -------------- | ------------------------------------------------------------------------------------------------- |
-| **SEITEN**     | Die Seitenliste deines Profils (z. B. Wikipedia). Einträge mit „…“ fragen nach einem Suchbegriff. |
-| **DATEIEN**    | _Datei öffnen…_ zeigt eine PDF-, Bild-, HTML- oder Textdatei an.                                  |
-| **NAVIGATION** | Adresse oder Suche eingeben, neuer Tab, Notizblock, Tab schließen, Zurück, Neu laden.             |
-| **FENSTER**    | Weitere Fenster öffnen oder schließen.                                                            |
-| **ANSICHT**    | Transparenz, Zoom, Größe, Ecke, Durchklicken, Einstellungen.                                      |
+| Bereich       | Was es macht                                                                                                                      |
+| ------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| **WERKZEUGE** | Adresse oder Suche eingeben, Notizblock, Zurück, Neu laden und das Untermenü _Tabs und Fenster_ (Tab/Fenster neu oder schließen). |
+| **DATEIEN**   | _Datei öffnen…_ zeigt eine PDF-, Bild-, HTML- oder Textdatei an.                                                                  |
+| **Seiten**    | Untermenü mit der Seitenliste deines Profils (z. B. Wikipedia). Einträge mit „…“ fragen nach einem Suchbegriff.                   |
+| **ANSICHT**   | Darstellung (Transparenz, Zoom, Größe, Ecke, Durchklicken, …) und Einstellungen.                                                  |
 
 ### Lokale Dateien
 
@@ -110,13 +110,14 @@ Ein **Profil** ist eine kleine JSON-Datei, die festlegt: Seitenliste, Menüabsch
       "ask": true
     }
   ],
-  "menu": ["sites", "files", "navigation", "windows", "view"],
+  "menu": ["tools", "files", "sites", "view"],
   "modules": ["files", "notes", "cleanView"],
-  "fileTypes": ["pdf", "png", "jpg", "txt"]
+  "fileTypes": ["pdf", "png", "jpg", "txt"],
+  "sizes": [[260, 190], [360, 250], [480, 320], [640, 420], [820, 540], [1100, 700]]
 }
 ```
 
-- `menu`: Reihenfolge der Menüabschnitte. `modules`: `files` (Datei öffnen/Drag-and-drop), `notes` (Notizblock), `cleanView` (Lesemodus). Was fehlt, ist abgeschaltet.
+- `menu`: Reihenfolge der Menüabschnitte (`tools`, `files`, `sites`, `view`). `sizes`: feste Fenstergrößen als `[Breite, Höhe]`, in dieser Reihenfolge XS, S, M, … benannt (bis zu 8, Breite ≥ 200, Höhe ≥ 120); praktisch für große Messbildschirme. Ältere Profile mit `navigation`/`windows` funktionieren weiter (beide werden zu `tools`). `modules`: `files` (Datei öffnen/Drag-and-drop), `notes` (Notizblock), `cleanView` (Lesemodus). Was fehlt, ist abgeschaltet.
 - `"privacy": true` schaltet den Privat-Modus ein.
 - Texte können einfach (`"Name"`) oder zweisprachig (`{ "de": "…", "en": "…" }`) sein.
 - Fehlerhafte Einträge werden ignoriert; ein kaputtes Profil fällt auf `allgemein` zurück.
@@ -131,6 +132,7 @@ Liegt neben der App (bzw. neben der `.exe`). Sie überschreibt bei jedem Start d
   "language": "auto",
   "privacy": false,
   "sites": [{ "name": "Mein Wiki", "url": "https://wiki.example.org/" }],
+  "sizes": [[300, 200], [500, 340], [800, 520]],
   "searchUrl": "https://duckduckgo.com/?q=",
   "startUrl": "https://wiki.example.org/",
   "desktopHosts": ["youtube.com"],

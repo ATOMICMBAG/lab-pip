@@ -3,7 +3,10 @@ const STR = {
   de: {
     menuTitle: 'lab-pip  ·  {0}',
     private: 'privat',
-    sites: 'SEITEN',
+    tools: 'WERKZEUGE',
+    tabsAndWindows: 'Tabs und Fenster',
+    minimize: 'Minimieren',
+    sites: 'Seiten',
     files: 'DATEIEN',
     openFile: 'Datei öffnen...',
     dropHint: 'Tipp: Dateien (PDF, Bilder, HTML, Text) per Drag-and-drop ins Fenster ziehen',
@@ -46,7 +49,10 @@ const STR = {
   en: {
     menuTitle: 'lab-pip  ·  {0}',
     private: 'private',
-    sites: 'SITES',
+    tools: 'TOOLS',
+    tabsAndWindows: 'Tabs and windows',
+    minimize: 'Minimize',
+    sites: 'Sites',
     files: 'FILES',
     openFile: 'Open file...',
     dropHint: 'Tip: drag and drop files (PDF, images, HTML, text) into the window',
