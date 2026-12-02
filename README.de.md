@@ -79,6 +79,8 @@ Ein kleines Bedienfeld schwebt über der Seite, oben rechts. Schließen mit **�
 - **Immer im Vordergrund** (alle Fenster), **Durchklicken**, **Lesemodus** (blendet Werbung und Cookie-Banner aus; einfacher Filter, kein Werbeblocker) und **Mobile Ansicht** (schmal, übersichtlich; für YouTube/Twitch wird automatisch die Desktop-Ansicht genutzt). Schalter, deren Modul im Profil aus ist, werden ausgeblendet.
 - **Durchklicken:** Mausklicks gehen durch das Fenster ins Programm darunter, das Panel ist dann auch nicht mehr klickbar. Zurückschalten mit dem Kürzel (Standard **Strg+Alt+K**); es steht neben dem Schalter.
 
+<p align="center"><img src="docs/3_menu.png" alt="PiP Controls panel" width="300"></p>
+
 ### Tastenkürzel (global, in `config.json` änderbar)
 
 | Kürzel         | Wirkung                                  |
@@ -92,7 +94,7 @@ Ein **Profil** ist eine kleine JSON-Datei, die festlegt: Seitenliste, Menüabsch
 
 | Profil                 | Zweck                                                                                                                                |
 | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| `allgemein` (Standard) | Wikipedia, maazi.de, Google, lokale Dateien, Notizblock                                                                            |
+| `allgemein` (Standard) | Wikipedia, maazi.de, Google, lokale Dateien, Notizblock                                                                              |
 | `privat`               | wie `allgemein`, aber **ohne gespeicherte Cookies, Anmeldungen, Verlauf, letzte Seite und Notizen** (für gemeinsam genutzte Rechner) |
 
 **Profil wählen:** in `config.json` `"profile": "privat"` setzen, App neu starten.
@@ -116,7 +118,14 @@ Ein **Profil** ist eine kleine JSON-Datei, die festlegt: Seitenliste, Menüabsch
   "menu": ["tools", "files", "sites", "view"],
   "modules": ["files", "notes", "cleanView"],
   "fileTypes": ["pdf", "png", "jpg", "txt"],
-  "sizes": [[260, 190], [360, 250], [480, 320], [640, 420], [820, 540], [1100, 700]]
+  "sizes": [
+    [260, 190],
+    [360, 250],
+    [480, 320],
+    [640, 420],
+    [820, 540],
+    [1100, 700]
+  ]
 }
 ```
 
@@ -135,7 +144,11 @@ Liegt neben der App (bzw. neben der `.exe`). Sie überschreibt bei jedem Start d
   "language": "auto",
   "privacy": false,
   "sites": [{ "name": "Mein Wiki", "url": "https://wiki.example.org/" }],
-  "sizes": [[300, 200], [500, 340], [800, 520]],
+  "sizes": [
+    [300, 200],
+    [500, 340],
+    [800, 520]
+  ],
   "searchUrl": "https://duckduckgo.com/?q=",
   "startUrl": "https://wiki.example.org/",
   "desktopHosts": ["youtube.com"],

@@ -43,12 +43,12 @@ _Three windows with different sizes and pages, with the right-click menu open._
 
 ### The menu
 
-| Section       | What it does                                                                                                        |
-| ------------- | ------------------------------------------------------------------------------------------------------------------- |
-| **TOOLS**     | Enter address/search, notepad, back, reload, and the submenu _Tabs and windows_ (new/close tab, new/close window). |
-| **FILES**     | _Open file..._ shows a PDF, image, HTML or text file.                                                               |
-| **Sites**     | Submenu with the site list of your profile (e.g. Wikipedia). Entries ending in "..." ask for a search term.         |
-| **VIEW**      | _⚙ Controls..._ (opens the controls panel) and settings.                                                            |
+| Section   | What it does                                                                                                       |
+| --------- | ------------------------------------------------------------------------------------------------------------------ |
+| **TOOLS** | Enter address/search, notepad, back, reload, and the submenu _Tabs and windows_ (new/close tab, new/close window). |
+| **FILES** | _Open file..._ shows a PDF, image, HTML or text file.                                                              |
+| **Sites** | Submenu with the site list of your profile (e.g. Wikipedia). Entries ending in "..." ask for a search term.        |
+| **VIEW**  | _⚙ Controls..._ (opens the controls panel) and settings.                                                           |
 
 ### Local files
 
@@ -79,6 +79,8 @@ A small panel floats over the page, top right. Close it with **✕** or **Esc**.
 - **Always on top** (all windows), **click-through**, **reading mode** (hides ads and cookie banners; simple filter, not an ad blocker) and **mobile view** (narrow, compact; YouTube/Twitch automatically use the desktop view). Switches whose module is off in the profile are hidden.
 - **Click-through:** mouse clicks pass through the window to the program below, so the panel cannot be clicked either. Switch back with the hotkey (default **Ctrl+Alt+K**); it is shown next to the switch.
 
+<p align="center"><img src="docs/3_menu.png" alt="PiP Controls panel" width="300"></p>
+
 ### Hotkeys (global, changeable in `config.json`)
 
 | Hotkey         | Effect                               |
@@ -92,7 +94,7 @@ A **profile** is a small JSON file defining: site list, menu sections, modules, 
 
 | Profile               | Purpose                                                                                                 |
 | --------------------- | ------------------------------------------------------------------------------------------------------- |
-| `allgemein` (default) | Wikipedia, maazi.de, Google, local files, notepad                                                     |
+| `allgemein` (default) | Wikipedia, maazi.de, Google, local files, notepad                                                       |
 | `privat`              | like `allgemein`, but **no stored cookies, logins, history, last page or notes** (for shared computers) |
 
 **Choose a profile:** set `"profile": "privat"` in `config.json` and restart.
@@ -116,7 +118,14 @@ A **profile** is a small JSON file defining: site list, menu sections, modules, 
   "menu": ["tools", "files", "sites", "view"],
   "modules": ["files", "notes", "cleanView"],
   "fileTypes": ["pdf", "png", "jpg", "txt"],
-  "sizes": [[260, 190], [360, 250], [480, 320], [640, 420], [820, 540], [1100, 700]]
+  "sizes": [
+    [260, 190],
+    [360, 250],
+    [480, 320],
+    [640, 420],
+    [820, 540],
+    [1100, 700]
+  ]
 }
 ```
 
@@ -135,7 +144,11 @@ It lives next to the app (or next to the `.exe`) and overrides the profile on ev
   "language": "auto",
   "privacy": false,
   "sites": [{ "name": "My wiki", "url": "https://wiki.example.org/" }],
-  "sizes": [[300, 200], [500, 340], [800, 520]],
+  "sizes": [
+    [300, 200],
+    [500, 340],
+    [800, 520]
+  ],
   "searchUrl": "https://duckduckgo.com/?q=",
   "startUrl": "https://wiki.example.org/",
   "desktopHosts": ["youtube.com"],
