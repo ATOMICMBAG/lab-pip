@@ -36,7 +36,8 @@ _Drei Fenster mit unterschiedlicher Größe und Seite, das Rechtsklick-Menü ist
 ### Fenster bewegen und ändern
 
 - **Verschieben:** an der dunklen Leiste oben ziehen.
-- **Größe ändern:** an einem Rand oder einer Ecke ziehen, oder eine feste Größe (XS bis XL) unter _ANSICHT → Darstellung → Fenstergröße_ wählen. Feste Größen wirken in einem Schritt und halten das Fenster im Bildschirm.
+- **Größe ändern:** an einem Rand oder einer Ecke ziehen, oder eine feste Größe (XS bis XL) im ⚙-Reglerpanel wählen. Feste Größen wirken in einem Schritt und halten das Fenster im Bildschirm.
+- **Reglerpanel:** der Knopf **⚙** in der Leiste (oder Menü → _ANSICHT → ⚙ Regler…_) öffnet ein kleines Bedienfeld, siehe unten.
 - **Minimieren:** der Knopf **–** am rechten Ende der Leiste. Zurückholen über die Taskleiste oder das Ein-/Ausblenden-Kürzel.
 - **Menü:** Rechtsklick irgendwo im Fenster.
 
@@ -47,7 +48,7 @@ _Drei Fenster mit unterschiedlicher Größe und Seite, das Rechtsklick-Menü ist
 | **WERKZEUGE** | Adresse oder Suche eingeben, Notizblock, Zurück, Neu laden und das Untermenü _Tabs und Fenster_ (Tab/Fenster neu oder schließen). |
 | **DATEIEN**   | _Datei öffnen…_ zeigt eine PDF-, Bild-, HTML- oder Textdatei an.                                                                  |
 | **Seiten**    | Untermenü mit der Seitenliste deines Profils (z. B. Wikipedia). Einträge mit „…“ fragen nach einem Suchbegriff.                   |
-| **ANSICHT**   | Darstellung (Transparenz, Zoom, Größe, Ecke, Durchklicken, …) und Einstellungen.                                                  |
+| **ANSICHT**   | _⚙ Regler…_ (öffnet das Reglerpanel) und Einstellungen.                                                                           |
 
 ### Lokale Dateien
 
@@ -69,12 +70,14 @@ Die Tabzeile erscheint erst ab dem zweiten Tab. Schließen: auf das **×** klick
 
 Menü → _Notizblock_ öffnet einen Tab mit Textfeld. Er speichert automatisch (jedes Fenster hat seinen eigenen Block). Im Privat-Modus wird er **nicht** gespeichert.
 
-### Darstellung
+### Reglerpanel (⚙)
 
-- **Transparenz** und **Zoom** pro Fenster.
-- **Durchklicken:** Mausklicks gehen durch das Fenster ins Programm darunter. Zurückschalten mit dem Kürzel (Standard **Strg+Alt+K**).
-- **Mobile Ansicht:** zeigt Seiten schmal und übersichtlich (für YouTube/Twitch wird automatisch die Desktop-Ansicht genutzt).
-- **Lesemodus:** blendet Werbung und Cookie-Banner aus (einfacher Filter, kein Werbeblocker).
+Ein kleines Bedienfeld schwebt über der Seite, oben rechts. Schließen mit **✕** oder **Esc**.
+
+- **Transparenz** (30–100 %) und **Zoom** (50–200 %) pro Fenster, als Schieberegler mit sofortiger Wirkung.
+- **Fenstergröße:** feste Stufen XS bis XL (siehe `sizes` im Profil), vier **Eck**-Knöpfe und ein **Minimieren**-Knopf.
+- **Immer im Vordergrund** (alle Fenster), **Durchklicken**, **Lesemodus** (blendet Werbung und Cookie-Banner aus; einfacher Filter, kein Werbeblocker) und **Mobile Ansicht** (schmal, übersichtlich; für YouTube/Twitch wird automatisch die Desktop-Ansicht genutzt). Schalter, deren Modul im Profil aus ist, werden ausgeblendet.
+- **Durchklicken:** Mausklicks gehen durch das Fenster ins Programm darunter, das Panel ist dann auch nicht mehr klickbar. Zurückschalten mit dem Kürzel (Standard **Strg+Alt+K**); es steht neben dem Schalter.
 
 ### Tastenkürzel (global, in `config.json` änderbar)
 

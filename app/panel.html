@@ -1,0 +1,85 @@
+<!doctype html><meta charset="utf-8"><title>Panel</title>
+<style>
+html,body{margin:0;height:100%;background:transparent;overflow:hidden;font:12px Segoe UI,sans-serif;color:#ddd;user-select:none}
+#card{box-sizing:border-box;height:100%;overflow-y:auto;background:rgba(35,35,42,.97);border:1px solid #555;border-radius:6px;padding:6px 8px 8px}
+#card::-webkit-scrollbar{width:6px}#card::-webkit-scrollbar-thumb{background:#666;border-radius:3px}
+.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;color:#aaa;letter-spacing:1px}
+.x{cursor:pointer;color:#999;padding:0 4px;font-size:14px}.x:hover{color:#f66}
+.row{margin:7px 0 2px}
+.lab{display:flex;justify-content:space-between;color:#aaa;margin-bottom:2px}
+.lab b{color:#eee;font-weight:normal}
+input[type=range]{width:100%;margin:0;accent-color:#6cf}
+.btns{display:flex;gap:3px;flex-wrap:wrap}
+button{background:#3a3a46;border:1px solid #555;color:#ddd;border-radius:3px;padding:3px 0;min-width:34px;flex:1;cursor:pointer;font:12px Segoe UI}
+button:hover{background:#4a4a58}button.on{background:#2d6f9a;border-color:#6cf;color:#fff}
+label.chk{display:flex;gap:6px;align-items:flex-start;margin:6px 0;cursor:pointer}
+label.chk input{margin:2px 0 0}
+.sep{border-top:1px solid #444;margin:8px 0 4px}
+</style>
+<div id="card"></div>
+<script>
+const card = document.getElementById('card');
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+let S, nodes = {};
+
+function build(s) {
+  const T = s.strings;
+  card.replaceChildren(); nodes = {};
+  const head = el('div', 'head'); head.append(el('span', '', T.title));
+  const x = el('span', 'x', '✕'); x.title = T.close; x.onclick = () => ui.set('close'); head.append(x);
+  card.append(head);
+
+  const slider = (key, label, min, max, step, toLabel) => {
+    const row = el('div', 'row'), lab = el('div', 'lab'), val = el('b', '', '');
+    lab.append(el('span', '', label), val);
+    const r = document.createElement('input');
+    Object.assign(r, { type: 'range', min, max, step });
+    r.oninput = () => { val.textContent = toLabel(r.value); ui.set(key, r.value / 100); };
+    row.append(lab, r); card.append(row);
+    nodes[key] = { r, val, toLabel };
+  };
+  slider('opacity', T.opacity, 30, 100, 5, v => v + ' %');
+  slider('zoom', T.zoom, 50, 200, 5, v => v + ' %');
+
+  const sizeRow = el('div', 'row'); sizeRow.append(el('div', 'lab', T.size));
+  const sizeBtns = el('div', 'btns'); nodes.sizes = [];
+  s.sizes.forEach((z, n) => { const b = el('button', '', z.label); b.title = z.w + ' x ' + z.h; b.onclick = () => ui.set('size', n); sizeBtns.append(b); nodes.sizes.push(b); });
+  sizeRow.append(sizeBtns); card.append(sizeRow);
+
+  const cornerRow = el('div', 'row'); cornerRow.append(el('div', 'lab', T.corner));
+  const cb = el('div', 'btns');
+  ['↖', '↗', '↙', '↘'].forEach((a, n) => { const b = el('button', '', a); b.title = T.corners[n]; b.onclick = () => ui.set('corner', n); cb.append(b); });
+  const mb = el('button', '', '–'); mb.title = T.minimize; mb.onclick = () => ui.set('minimize'); cb.append(mb);
+  cornerRow.append(cb); card.append(cornerRow);
+
+  card.append(el('div', 'sep'));
+  const chk = (key, label) => {
+    const l = el('label', 'chk'), i = document.createElement('input'); i.type = 'checkbox';
+    i.onchange = () => ui.set(key, i.checked);
+    l.append(i, el('span', '', label)); card.append(l); nodes[key] = { i, l };
+  };
+  chk('alwaysOnTop', T.onTop);
+  chk('clickThrough', T.click);
+  chk('cleanView', T.clean);
+  chk('mobileUA', T.mobile);
+}
+
+function render(s) {
+  if (!S || S.strings.title !== s.strings.title || S.sizes.length !== s.sizes.length) build(s);
+  S = s;
+  for (const k of ['opacity', 'zoom']) {
+    const n = nodes[k], v = Math.round(s[k] * 100);
+    if (document.activeElement !== n.r) n.r.value = v;      // nicht waehrend des Ziehens zuruecksetzen
+    n.val.textContent = n.toLabel(v);
+  }
+  s.sizes.forEach((z, n) => nodes.sizes[n].classList.toggle('on', z.active));
+  for (const k of ['alwaysOnTop', 'clickThrough', 'cleanView', 'mobileUA']) {
+    const n = nodes[k];
+    if (s[k] === null) { n.l.style.display = 'none'; continue; }       // Modul im Profil abgeschaltet
+    n.l.style.display = ''; n.i.checked = !!s[k];
+  }
+}
+ui.get().then(s => { if (s) render(s); });
+ui.onState(render);
+window.addEventListener('keydown', e => { if (e.key === 'Escape') ui.set('close'); });
+</script>

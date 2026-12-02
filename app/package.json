@@ -1,7 +1,7 @@
 {
   "name": "lab-pip",
   "productName": "lab-pip",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Borderless always-on-top browser window (picture-in-picture) for measurement software and other full-screen programs / Randloses Always-on-top-Browserfenster",
   "main": "main.js",
   "license": "MIT",

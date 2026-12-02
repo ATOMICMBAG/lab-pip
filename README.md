@@ -36,7 +36,8 @@ _Three windows with different sizes and pages, with the right-click menu open._
 ### Moving and resizing
 
 - **Move:** drag the dark bar at the top.
-- **Resize:** drag an edge or corner, or pick a fixed size (XS to XL) under _VIEW → Appearance → Window size_. Fixed sizes switch in one step and keep the window on screen.
+- **Resize:** drag an edge or corner, or pick a fixed size (XS to XL) in the ⚙ controls panel. Fixed sizes switch in one step and keep the window on screen.
+- **Controls panel:** the **⚙** button in the bar (or menu → _VIEW → ⚙ Controls..._) opens a small panel, see below.
 - **Minimize:** the **–** button at the right end of the bar. Bring the window back with the taskbar or the show/hide hotkey.
 - **Menu:** right-click anywhere in the window.
 
@@ -47,7 +48,7 @@ _Three windows with different sizes and pages, with the right-click menu open._
 | **TOOLS**     | Enter address/search, notepad, back, reload, and the submenu _Tabs and windows_ (new/close tab, new/close window). |
 | **FILES**     | _Open file..._ shows a PDF, image, HTML or text file.                                                               |
 | **Sites**     | Submenu with the site list of your profile (e.g. Wikipedia). Entries ending in "..." ask for a search term.         |
-| **VIEW**      | Appearance (opacity, zoom, size, corner, click-through, ...) and settings.                                          |
+| **VIEW**      | _⚙ Controls..._ (opens the controls panel) and settings.                                                            |
 
 ### Local files
 
@@ -69,12 +70,14 @@ The tab row only appears from the second tab on. Close with the **×**, a middle
 
 Menu → _Notepad_ opens a tab with a text field. It saves automatically (each window has its own). In private mode it is **not** saved.
 
-### Appearance
+### Controls panel (⚙)
 
-- **Opacity** and **zoom** per window.
-- **Click-through:** mouse clicks pass through the window to the program below. Switch back with the hotkey (default **Ctrl+Alt+K**).
-- **Mobile view:** shows pages narrow and compact (YouTube/Twitch automatically use the desktop view).
-- **Reading mode:** hides ads and cookie banners (a simple filter, not an ad blocker).
+A small panel floats over the page, top right. Close it with **✕** or **Esc**.
+
+- **Opacity** (30–100 %) and **zoom** (50–200 %) per window, as sliders with immediate effect.
+- **Window size:** fixed steps XS to XL (see `sizes` in the profile), four **corner** buttons and a **minimize** button.
+- **Always on top** (all windows), **click-through**, **reading mode** (hides ads and cookie banners; simple filter, not an ad blocker) and **mobile view** (narrow, compact; YouTube/Twitch automatically use the desktop view). Switches whose module is off in the profile are hidden.
+- **Click-through:** mouse clicks pass through the window to the program below, so the panel cannot be clicked either. Switch back with the hotkey (default **Ctrl+Alt+K**); it is shown next to the switch.
 
 ### Hotkeys (global, changeable in `config.json`)
 

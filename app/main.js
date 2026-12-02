@@ -70,6 +70,10 @@ const save = () => {
   } catch {}
 };
 
+// Entprelltes Speichern fuer Regler (viele Schritte beim Ziehen)
+let saveTimer;
+const saveSoon = () => { clearTimeout(saveTimer); saveTimer = setTimeout(save, 300); };
+
 const MOBILE_UA = 'Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36';
 const BAR = 28, TABBAR = 24, MAXTABS = 10, MAXWINDOWS = 4;
 let defaultUA, quitting = false;
@@ -134,7 +138,7 @@ html, body { min-width: 0 !important; }
 `;
 
 const defaultState = () => {
-  const wa = screen.getPrimaryDisplay().workArea, w = 360, h = 240;
+  const wa = screen.getPrimaryDisplay().workArea, w = 360, h = 250;
   return { bounds: { x: wa.x + 20, y: wa.y + wa.height - h - 20, width: w, height: h }, lastUrl: '', opacity: 0.9, zoom: 1, clickThrough: false, notes: '' };
 };
 // Gespeicherte Position nur nutzen, wenn sie noch auf einem vorhandenen Bildschirm liegt
@@ -146,6 +150,7 @@ const onScreen = b => !!b && screen.getAllDisplays().some(d => {
 // ---- Ein Fenster (mit eigenen Tabs, Position, Seite, Transparenz, Zoom) ----
 function makeWindow(st) {
   let view, tabs = [];     // tabs: { view, title, notes }
+  let panel = null, panelOpen = false;   // Reglerpanel: eigenes WebContentsView ueber dem Seiteninhalt
   const win = new BrowserWindow({
     ...st.bounds, title: 'lab-pip', frame: false, thickFrame: true, resizable: true, minWidth: 200, minHeight: 120,
     show: false, backgroundColor: '#1b1b1f',
@@ -153,12 +158,21 @@ function makeWindow(st) {
   });
   const ask = s => { win.webContents.focus(); win.webContents.send('ask', s); };
   const tabBarH = () => (tabs.length > 1 ? TABBAR : 0);   // Tableiste nur ab 2 Tabs
-  const sendUi = () => win.webContents.send('ui', { placeholder: t('askPlaceholder'), minimize: t('minimize'), title: 'lab-pip' + (isPrivate() ? '  ·  ' + t('private') : ''), priv: isPrivate() });
+  const sendUi = () => win.webContents.send('ui', { placeholder: t('askPlaceholder'), minimize: t('minimize'), panel: t('panelTip'), title: 'lab-pip' + (isPrivate() ? '  ·  ' + t('private') : ''), priv: isPrivate() });
 
   function layout() {
     const [w, h] = win.getContentSize(), top = BAR + tabBarH();
     for (const tb of tabs) tb.view.setBounds({ x: 0, y: top, width: w, height: Math.max(0, h - top) });
+    layoutPanel();
   }
+  // Panel: oben rechts unter Leiste und Tableiste, hoechstens 250 x 310 px (bei kleinem Fenster scrollbar)
+  function layoutPanel() {
+    if (!panel) return;
+    const [w, h] = win.getContentSize(), top = BAR + tabBarH(), pw = Math.max(0, Math.min(250, w - 8)), ph = Math.max(0, Math.min(310, h - top - 8));
+    panel.setBounds({ x: Math.max(0, w - pw - 4), y: top + 4, width: pw, height: ph });
+  }
+  // Erneutes addChildView holt ein Kind nach oben: nach jedem neuen Tab muss das Panel wieder oben liegen
+  const raisePanel = () => { if (panel) win.contentView.addChildView(panel); };
   function sendTabs() {
     win.webContents.send('tabs', { titles: tabs.map(x => x.title || t('tabNew')), active: tabs.findIndex(x => x.view === view) });
     layout();
@@ -201,7 +215,7 @@ function makeWindow(st) {
     prefs.preload = path.join(__dirname, notes ? 'notes-preload.js' : 'drop-preload.js');
     const v = new WebContentsView({ webPreferences: prefs });
     const tab = { view: v, title: notes ? t('notes') : '', notes }, wc = v.webContents;
-    tabs.push(tab); win.contentView.addChildView(v);
+    tabs.push(tab); win.contentView.addChildView(v); raisePanel();
     if (notes) wc.loadFile(path.join(__dirname, 'notes.html'));
     wc.on('dom-ready', () => { if (cfg.cleanView && hasModule('cleanView') && !tab.notes && /^https?:/.test(wc.getURL())) wc.insertCSS(CLEAN_CSS).catch(() => {}); });
     const reua = (_e, u) => wc.setUserAgent(uaFor(u));
@@ -254,6 +268,57 @@ function makeWindow(st) {
     st.bounds = win.getBounds(); save();
   }
 
+  // ---- Reglerpanel ----
+  const pushState = () => { if (panel && panelOpen) { try { panel.webContents.send('ui-state', uiState()); } catch {} } };
+  function uiState() {
+    const b = win.getBounds();
+    return {
+      opacity: st.opacity, zoom: st.zoom, clickThrough: !!st.clickThrough, alwaysOnTop: !!cfg.alwaysOnTop, mobileUA: !!cfg.mobileUA,
+      cleanView: hasModule('cleanView') ? !!cfg.cleanView : null,          // null = Modul im Profil aus, Schalter ausblenden
+      sizes: cfg.sizes.map(([w, h], n) => ({ label: SIZE_NAMES[n], w, h, active: b.width === w && b.height === h })),
+      strings: {
+        title: t('panelTip'), close: t('panelClose'), opacity: t('opacity'), zoom: t('zoom'), size: t('windowSize'), corner: t('corner'),
+        corners: t('corners'), minimize: t('minimize'), onTop: t('alwaysOnTop'), click: t('clickThrough', cfg.hotkeyClickThrough),
+        clean: t('cleanView'), mobile: t('mobileView')
+      }
+    };
+  }
+  function createPanel() {
+    panel = new WebContentsView({ webPreferences: { preload: path.join(__dirname, 'panel-preload.js'), contextIsolation: true, nodeIntegration: false, sandbox: true } });
+    panel.setBackgroundColor('#00000000');
+    const pw = panel.webContents;
+    pw.setWindowOpenHandler(() => ({ action: 'deny' }));
+    pw.on('will-navigate', e => e.preventDefault());
+    pw.loadFile(path.join(__dirname, 'panel.html'));
+    win.contentView.addChildView(panel); layoutPanel();
+  }
+  function togglePanel(force) {
+    const open = force === undefined ? !panelOpen : !!force;
+    if (open && !panel) createPanel();
+    panelOpen = open;
+    if (!panel) return;
+    panel.setVisible(open);
+    if (open) { raisePanel(); layoutPanel(); pushState(); panel.webContents.focus(); } else if (view) view.webContents.focus();
+  }
+  // Einstellungen aus dem Panel: jeder Wert wird hier geprueft; Speichern entprellt (Regler senden viele Schritte)
+  const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, Math.round(v * 100) / 100));
+  function ui(key, val) {
+    switch (key) {
+      case 'opacity': if (typeof val === 'number' && isFinite(val)) { st.opacity = clamp(val, 0.3, 1); applyView(); } break;
+      case 'zoom': if (typeof val === 'number' && isFinite(val)) { st.zoom = clamp(val, 0.5, 2); applyView(); } break;
+      case 'alwaysOnTop': cfg.alwaysOnTop = !!val; all.forEach(w => w.applyView()); break;
+      case 'clickThrough': st.clickThrough = !!val; applyView(); break;
+      case 'cleanView': if (hasModule('cleanView')) { cfg.cleanView = !!val; if (!activeTab().notes) view.webContents.reload(); } break;
+      case 'mobileUA': cfg.mobileUA = !!val; all.forEach(w => w.applyView()); view.webContents.reload(); break;
+      case 'size': if (Number.isInteger(val) && cfg.sizes[val]) setSize(...cfg.sizes[val]); break;
+      case 'corner': if (Number.isInteger(val) && val >= 0 && val <= 3) { corner(val); st.bounds = win.getBounds(); } break;
+      case 'minimize': win.minimize(); return;
+      case 'close': togglePanel(false); return;
+      default: return;
+    }
+    saveSoon(); pushState();
+  }
+
   // ---- Menue: Abschnitte kommen aus dem Profil (cfg.menu), Inhalte aus Seitenliste und Modulen ----
   function buildMenu() {
     const wc = view.webContents, hdr = label => ({ label, enabled: false }), sep = { type: 'separator' };
@@ -277,21 +342,10 @@ function makeWindow(st) {
       files: () => (hasModule('files') ? [hdr(t('files')), { label: '    ' + t('openFile'), click: pickFile }, hdr('    ' + t('dropHint')), sep] : []),
       // Seitenliste als Untermenue: waechst mit der Zahl der Links, ohne das Menue zu verlaengern
       sites: () => (cfg.sites.length ? [{ label: t('sites'), submenu: cfg.sites.map(s => ({ label: loc(s.name), click: () => (s.ask ? ask({ name: loc(s.name), url: s.url }) : open(s.url)) })) }, sep] : []),
+      // ANSICHT: Darstellung steckt im Reglerpanel (Transparenz, Zoom, Groesse, Ecke, Schalter)
       view: () => [
         hdr(t('view')),
-        { label: '    ' + t('appearance'), submenu: [
-          { label: t('alwaysOnTop'), type: 'checkbox', checked: cfg.alwaysOnTop, click: m => { cfg.alwaysOnTop = m.checked; all.forEach(w => w.applyView()); save(); } },
-          { label: t('mobileView'), type: 'checkbox', checked: cfg.mobileUA, click: m => { cfg.mobileUA = m.checked; all.forEach(w => w.applyView()); wc.reload(); save(); } },
-          ...(hasModule('cleanView') ? [{ label: t('cleanView'), type: 'checkbox', checked: !!cfg.cleanView, click: m => { cfg.cleanView = m.checked; save(); if (!activeTab().notes) wc.reload(); } }] : []),
-          { label: t('clickThrough', cfg.hotkeyClickThrough), type: 'checkbox', checked: !!st.clickThrough, click: m => { st.clickThrough = m.checked; applyView(); save(); } },
-          { label: t('opacity'), submenu: [1, 0.9, 0.8, 0.65, 0.5, 0.35].map(o => ({ label: Math.round(o * 100) + ' %', type: 'radio', checked: st.opacity === o, click: () => { st.opacity = o; applyView(); save(); } })) },
-          { label: t('zoom'), submenu: [0.6, 0.75, 0.9, 1, 1.25, 1.5].map(z => ({ label: Math.round(z * 100) + ' %', type: 'radio', checked: st.zoom === z, click: () => { st.zoom = z; applyView(); save(); } })) },
-          { label: t('windowSize'), submenu: cfg.sizes.map(([w, h], n) => {
-            const cur = win.getBounds();
-            return { label: `${SIZE_NAMES[n]}  (${w} x ${h})`, type: 'radio', checked: cur.width === w && cur.height === h, click: () => setSize(w, h) };
-          }) },
-          { label: t('corner'), submenu: t('corners').map((l, n) => ({ label: l, click: () => { corner(n); st.bounds = win.getBounds(); save(); } })) }
-        ] },
+        { label: '    ' + t('panel'), click: () => togglePanel(true) },
         { label: '    ' + t('settings'), submenu: [
           { label: t('openConfig'), click: () => shell.openPath(HUB_FILE) },
           { label: t('openProfiles'), click: () => { const d = PROFILE_DIRS[0]; try { fs.mkdirSync(d, { recursive: true }); } catch {} shell.openPath(d); } },
@@ -315,7 +369,7 @@ function makeWindow(st) {
   win.webContents.on('will-navigate', e => e.preventDefault());
   win.on('resize', layout);
   const keepBounds = () => { st.bounds = win.getBounds(); save(); };
-  win.on('moved', keepBounds); win.on('resized', keepBounds);
+  win.on('moved', keepBounds); win.on('resized', () => { keepBounds(); pushState(); });
   // Kein Fokusklau: Fenster wird angezeigt, ohne das Zielprogramm zu deaktivieren
   win.once('ready-to-show', () => { layout(); applyView(); win.showInactive(); });
   win.on('closed', () => {
@@ -328,7 +382,7 @@ function makeWindow(st) {
 
   createTab();
   go(isPrivate() || !st.lastUrl ? startUrl() : st.lastUrl);
-  const api = { win, st, owns: w => tabs.some(x => x.view.webContents === w), applyView, go, open, openFile, ask, sendTabs, sendUi, selectTab: i => tabs[i] && selectTab(tabs[i]), closeTab };
+  const api = { win, st, owns: w => tabs.some(x => x.view.webContents === w) || (!!panel && panel.webContents === w), uiState, ui, togglePanel, applyView, go, open, openFile, ask, sendTabs, sendUi, selectTab: i => tabs[i] && selectTab(tabs[i]), closeTab };
   all.push(api);
   return api;
 }
@@ -406,6 +460,9 @@ if (!app.requestSingleInstanceLock()) {
       return { text: w ? (w.st.notes || '') : '', placeholder: t(isPrivate() ? 'notesPlaceholderPrivate' : 'notesPlaceholder') };
     });
     ipcMain.on('notes-set', (e, txt) => { const w = owner(e); if (w) { w.st.notes = String(txt).slice(0, 20000); save(); } });
+    ipcMain.handle('ui-get', e => { const w = owner(e); return w ? w.uiState() : null; });
+    ipcMain.on('ui-set', (e, key, val) => { const w = owner(e); if (w && typeof key === 'string') w.ui(key, val); });
+    ipcMain.on('panel-toggle', e => { const w = byWC(e); if (w) w.togglePanel(); });
     ipcMain.on('win-minimize', e => { const w = byWC(e); if (w) w.win.minimize(); });
     ipcMain.on('tab-select', (e, i) => { const w = byWC(e); if (w) w.selectTab(i); });
     ipcMain.on('tab-close', (e, i) => { const w = byWC(e); if (w) w.closeTab(i); });
@@ -419,6 +476,7 @@ if (!app.requestSingleInstanceLock()) {
   let flushed = false;
   app.on('before-quit', e => {
     quitting = true;
+    clearTimeout(saveTimer); save();     // ausstehende Reglerwerte sichern
     if (flushed || isPrivate()) return;
     e.preventDefault(); flushed = true;
     const done = () => app.quit();
